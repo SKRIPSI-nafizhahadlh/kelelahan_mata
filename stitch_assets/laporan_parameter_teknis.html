@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OCULARIS HUD - Technical Insights</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#222a3d",
+            "on-tertiary": "#68000a",
+            "surface-container-low": "#131b2e",
+            "secondary-fixed-dim": "#b7c8e1",
+            "primary-fixed-dim": "#b4c5ff",
+            "on-primary-container": "#c8d3ff",
+            "secondary": "#b7c8e1",
+            "tertiary-container": "#b61722",
+            "on-tertiary-container": "#ffc8c3",
+            "on-secondary-fixed": "#0b1c30",
+            "surface-container-lowest": "#060e20",
+            "error": "#ffb4ab",
+            "surface-bright": "#31394d",
+            "secondary-container": "#3a4a5f",
+            "on-primary-fixed": "#00174b",
+            "on-error-container": "#ffdad6",
+            "surface-tint": "#b4c5ff",
+            "primary-container": "#0051d6",
+            "on-primary-fixed-variant": "#003ea8",
+            "primary": "#b4c5ff",
+            "tertiary": "#ffb3ad",
+            "surface-dim": "#0b1326",
+            "on-primary": "#002a78",
+            "outline": "#8e90a0",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "inverse-surface": "#dae2fd",
+            "tertiary-fixed": "#ffdad7",
+            "surface-container-highest": "#2d3449",
+            "surface-container": "#171f33",
+            "on-surface": "#dae2fd",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#930013",
+            "on-tertiary-fixed": "#410004",
+            "error-container": "#93000a",
+            "inverse-primary": "#0053db",
+            "on-secondary": "#213145",
+            "on-background": "#dae2fd",
+            "inverse-on-surface": "#283044",
+            "outline-variant": "#434655",
+            "primary-fixed": "#dbe1ff",
+            "secondary-fixed": "#d3e4fe",
+            "surface-variant": "#2d3449",
+            "surface": "#0b1326",
+            "background": "#0b1326",
+            "on-secondary-fixed-variant": "#38485d",
+            "on-surface-variant": "#c4c5d7",
+            "on-secondary-container": "#a9bad3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body { font-family: 'Inter', sans-serif; }
+    .glass-panel {
+      background: rgba(45, 52, 73, 0.6);
+      backdrop-filter: blur(12px);
+    }
+    .hud-gradient {
+      background: linear-gradient(45deg, #b4c5ff 0%, #0051d6 100%);
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0b1326; }
+    ::-webkit-scrollbar-thumb { background: #2d3449; }
+  </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#131b2e] dark:bg-slate-900 flex flex-col py-8 z-50">
+<div class="px-6 mb-10">
+<div class="font-bold text-[#dae2fd] flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span>
+<span class="tracking-widest uppercase text-[10px] font-inter">Tactical Observer</span>
+</div>
+<div class="text-[10px] text-on-surface-variant uppercase tracking-[0.2em] mt-1">Precision ID: 88-02</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="text-[#c4c5d7] dark:text-slate-400 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out hover:bg-[#222a3d] dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined">biotech</span>
+<span class="font-inter uppercase text-[10px] tracking-widest">Calibration</span>
+</a>
+<a class="text-[#c4c5d7] dark:text-slate-400 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out hover:bg-[#222a3d] dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined">visibility</span>
+<span class="font-inter uppercase text-[10px] tracking-widest">Detection</span>
+</a>
+<a class="bg-[#2d3449] dark:bg-slate-800 text-[#b4c5ff] border-r-2 border-[#b4c5ff] px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-inter uppercase text-[10px] tracking-widest">Insights</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-on-primary font-bold py-3 rounded-md text-[10px] tracking-widest uppercase transition-transform active:scale-95">
+        Start Session
+      </button>
+<div class="mt-4 border-t border-outline-variant/10 pt-4">
+<a class="text-[#c4c5d7] dark:text-slate-400 px-4 py-3 flex items-center gap-3 transition-all duration-200 ease-in-out hover:bg-[#222a3d] dark:hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-inter uppercase text-[10px] tracking-widest">System Status</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="docked full-width top-0 sticky z-50 bg-[#0b1326]/80 backdrop-blur-xl dark:bg-slate-950/80 shadow-2xl shadow-black/40">
+<div class="flex justify-between items-center w-full px-6 py-3">
+<div class="text-lg font-black tracking-[0.2em] uppercase text-[#dae2fd] dark:text-blue-50">OCULARIS HUD</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<button class="text-[#c4c5d7] dark:text-slate-400 hover:text-white transition-colors duration-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-[#c4c5d7] dark:text-slate-400 hover:text-white transition-colors duration-300 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<button class="bg-tertiary-container text-on-tertiary-container px-4 py-1.5 rounded text-[10px] font-bold uppercase tracking-widest hover:brightness-110 transition-all">
+            Emergency Stop
+          </button>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="p-8 flex-1">
+<!-- Page Header -->
+<div class="mb-10 flex justify-between items-end">
+<div>
+<h1 class="text-4xl font-black text-on-surface tracking-tighter mb-2">TECHNICAL INSIGHTS</h1>
+<p class="text-on-surface-variant text-sm font-medium tracking-wide">SESSION ID: ALPHA-7729 // DATASET: RUN_TIME_08</p>
+</div>
+<div class="text-right">
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Alert Level</div>
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-tertiary font-bold tracking-widest text-sm">MODERATE FATIGUE DETECTED</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Session Summary Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-low p-8 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<h2 class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">query_stats</span>
+            Session Summary
+          </h2>
+<div class="grid grid-cols-3 gap-8">
+<div>
+<div class="text-4xl font-black text-primary tracking-tighter">42,801</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-2">Total Frames Analyzed</div>
+</div>
+<div>
+<div class="text-4xl font-black text-on-surface tracking-tighter">36,380</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-2">Open Eye States</div>
+</div>
+<div>
+<div class="text-4xl font-black text-tertiary tracking-tighter">6,421</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-2">Closed Eye States</div>
+</div>
+</div>
+<!-- Distribution Visual -->
+<div class="mt-10">
+<div class="flex justify-between text-[10px] uppercase tracking-widest mb-2 font-bold">
+<span class="text-on-surface-variant">Frame Distribution</span>
+<span class="text-primary">85% Normal</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 85%"></div>
+<div class="h-full bg-tertiary" style="width: 15%"></div>
+</div>
+</div>
+</div>
+<!-- Methodology Detail Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-high p-8 rounded-xl border border-outline-variant/10">
+<h2 class="text-xs font-bold tracking-[0.2em] text-primary uppercase mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">psychology</span>
+            Methodology
+          </h2>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6">
+            Detection utilizes a temporal Transformer architecture focusing on EAR (Eye Aspect Ratio) persistence.
+          </p>
+<div class="bg-surface-container-lowest p-4 rounded-lg">
+<div class="flex items-center gap-3 mb-2">
+<div class="text-2xl font-black text-on-surface">15%</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant">Threshold</div>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-snug">
+              Standardized threshold for alertness decline. Any micro-sleep event exceeding 400ms triggers a state transition.
+            </p>
+</div>
+</div>
+<!-- Log / History Timeline -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-low p-8 rounded-xl">
+<h2 class="text-xs font-bold tracking-[0.2em] text-on-surface-variant uppercase mb-8">Status Transition Log</h2>
+<div class="space-y-6">
+<!-- Log Entry -->
+<div class="flex items-start gap-6 relative">
+<div class="w-16 text-[10px] font-mono text-outline-variant py-1">14:02:11</div>
+<div class="relative">
+<div class="h-full w-px bg-outline-variant/20 absolute left-2 top-4"></div>
+<div class="h-4 w-4 rounded-full border-2 border-primary bg-surface-container-low z-10 relative"></div>
+</div>
+<div class="flex-1">
+<div class="text-[10px] font-bold uppercase tracking-widest text-primary">Status: Normal</div>
+<p class="text-xs text-on-surface-variant mt-1">Sustained focus, EAR stability &gt; 0.28</p>
+</div>
+</div>
+<!-- Log Entry -->
+<div class="flex items-start gap-6 relative">
+<div class="w-16 text-[10px] font-mono text-outline-variant py-1">14:48:05</div>
+<div class="relative">
+<div class="h-full w-px bg-outline-variant/20 absolute left-2 top-4"></div>
+<div class="h-4 w-4 rounded-full border-2 border-tertiary bg-surface-container-low z-10 relative"></div>
+</div>
+<div class="flex-1">
+<div class="text-[10px] font-bold uppercase tracking-widest text-tertiary">Status: Fatigue Detected</div>
+<p class="text-xs text-on-surface-variant mt-1">Consecutive frame closure &gt; 15 frame window. Attention drift logged.</p>
+</div>
+</div>
+<!-- Log Entry -->
+<div class="flex items-start gap-6 relative">
+<div class="w-16 text-[10px] font-mono text-outline-variant py-1">15:10:44</div>
+<div class="relative">
+<div class="h-4 w-4 rounded-full border-2 border-primary bg-surface-container-low z-10 relative"></div>
+</div>
+<div class="flex-1">
+<div class="text-[10px] font-bold uppercase tracking-widest text-primary">Status: Normal</div>
+<p class="text-xs text-on-surface-variant mt-1">Manual reset by operator. Recalibration successful.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Disclaimer & Secondary Visualization -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
+<div class="bg-surface-container-highest/30 glass-panel p-8 rounded-xl border border-outline-variant/5">
+<h2 class="text-xs font-bold tracking-[0.2em] text-on-surface uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">warning</span>
+              Technical Disclaimer
+            </h2>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+              Ocularis HUD is a <strong>non-medical decision support tool</strong>. It is designed for operational monitoring and research purposes only. Analysis results should not be used to diagnose medical sleep disorders or substitute for professional clinical judgment.
+            </p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-8 flex-1 flex flex-col justify-center">
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-4 font-bold">Latency Profile</div>
+<div class="flex items-end gap-1 h-32 w-full">
+<div class="bg-primary/20 w-full h-[20%] rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-[35%] rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-[45%] rounded-t-sm"></div>
+<div class="bg-primary/30 w-full h-[30%] rounded-t-sm"></div>
+<div class="bg-primary/60 w-full h-[80%] rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-[25%] rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-[40%] rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-[15%] rounded-t-sm"></div>
+<div class="bg-primary/10 w-full h-[10%] rounded-t-sm"></div>
+<div class="bg-tertiary/80 w-full h-[95%] rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-[30%] rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-[50%] rounded-t-sm"></div>
+</div>
+<div class="mt-4 flex justify-between">
+<span class="text-[8px] font-mono text-outline-variant">T-MINUS 60M</span>
+<span class="text-[8px] font-mono text-outline-variant">CURRENT</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-auto p-8 border-t border-outline-variant/10 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="max-w-md">
+<div class="text-[10px] font-bold text-on-surface uppercase tracking-[0.3em] mb-4">Ocularis Advanced HUD</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+            Proprietary eye-tracking engine leveraging <strong>Spatial-Temporal Vision Transformers</strong> (ST-ViT) for real-time fatigue inference. All data processing occurs on-edge for maximum security and zero latency.
+          </p>
+</div>
+<div class="grid grid-cols-2 gap-12">
+<div>
+<div class="text-[10px] font-bold text-on-surface uppercase tracking-widest mb-4">Academic References</div>
+<ul class="text-[10px] text-outline-variant space-y-2">
+<li>Vaswani et al. (2017) "Attention is All You Need"</li>
+<li>Liu et al. (2021) "Swin Transformer"</li>
+<li>IEEE 802.11 Standard for Fatigue Identification</li>
+</ul>
+</div>
+<div>
+<div class="text-[10px] font-bold text-on-surface uppercase tracking-widest mb-4">Legal</div>
+<ul class="text-[10px] text-outline-variant space-y-2">
+<li>© 2024 OCULARIS TECH GROUP</li>
+<li>End User License Agreement</li>
+<li>Privacy Protocol v4.2</li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
